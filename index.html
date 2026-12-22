@@ -298,7 +298,7 @@
   ];
 
   const FREE = true;  /* free downloads: each PDF goes in the "pdfs" folder, named as in pdfs/README.txt */
-  if(FREE) products.forEach(p=>{ p.price="Free"; p.checkout="pdfs/"+p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf"; });
+  if(FREE) products.forEach(p=>{ p.price="Free"; p.checkout=p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf"; });
 
   function showProducts(filter="all"){
     document.getElementById("grid").innerHTML = products
