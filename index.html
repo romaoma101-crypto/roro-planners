@@ -294,11 +294,10 @@
     {name:"Sage Green Planner 2027", type:"planner", cover:"sage", price:"$6.99", checkout:"#",
      tags:["70 pages","Hyperlinked"], desc:"A calm sage green planner with soft flowers and tabs to jump anywhere."},
     {name:"Digital Notebook, 12 Subjects", type:"notebook", cover:"notebook", price:"$5.99", checkout:"#",
-     tags:["113 pages","12 tabs"], desc:"One digital notebook with 12 subject tabs. Perfect for school, work or journaling."}
+     tags:["113 pages","12 tabs"], desc:"One digital notebook with 12 subject tabs. Perfect for school, work or journaling."},
     {name:"Rose Planner 2027", type:"planner", cover:"rose", price:"Free", checkout:"#",
  tags:["70 pages","Hyperlinked","New"], desc:"A soft rose pink planner with big flowers, monthly, daily, habit, mood and future log pages. Made for GoodNotes, Notability and iPad."},
   ];
-
   const FREE = true;  /* free downloads: each PDF goes in the "pdfs" folder, named as in pdfs/README.txt */
   if(FREE) products.forEach(p=>{ p.price="Free"; p.checkout=p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".pdf"; });
 
