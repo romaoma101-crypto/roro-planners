@@ -493,8 +493,11 @@ if(COFFEE_LINK){ const c=document.getElementById("coffee"); c.href=COFFEE_LINK; 
   client.auth.signInWithPassword(c).then(function(r){
    if(r.error){msg.style.color='#a33';msg.textContent=r.error.message;}
    else{modal.style.display='none';}}); };
- function track(type,name){ if(!client) return;
-  client.from('events').insert({event_type:type,product_name:name||null,page:location.pathname,user_id:user?user.id:null}).then(function(){},function(){}); }
+function track(type,name){ if(!client) return;
+  var src=new URLSearchParams(location.search).get('utm_source');
+  try{ if(src){sessionStorage.setItem('roro_source',src);} else {src=sessionStorage.getItem('roro_source');} }catch(e){}
+  if(!src){ var h=document.referrer?new URL(document.referrer).hostname:''; src=h.indexOf('tiktok')>-1?'tiktok':h.indexOf('pinterest')>-1?'pinterest':h.indexOf('threads')>-1?'threads':h.indexOf('instagram')>-1?'instagram':h||'direct'; }
+  client.from('events').insert({event_type:type,product_name:name||null,page:location.pathname,source:src,referrer:document.referrer||null,user_id:user?user.id:null}).then(function(){},function(){}); }
  document.addEventListener('click',function(e){ var a=e.target.closest?e.target.closest('a'):null; if(!a) return;
   var href=a.getAttribute('href')||'';
   if(/\.pdf($|\?)/i.test(href)){ var card=a.closest('article,div'); var h=card?card.querySelector('h1,h2,h3,h4'):null;
